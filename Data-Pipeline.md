@@ -358,7 +358,7 @@ Notice the `charset=us-ascii` says the file is ASCII. Perfect! The file is ready
 
 ## Transfer Protocols
 
-Pipeline supports three transfer methods: `SFTP`, `FTPES` and `FTP`. These are simple methods for transferring files between systems. In almost all cases, `SFTP` (or `FTPES`) is preferable to `FTP` because of its underlying security features. `FTP` is an insecure protocol that should only be used in limited cases or on networks you trust. `SFTP` , `FTPES` and `FTP` are integrated into many graphical tools or can be done directly via the command line
+Pipeline supports the following transfer methods: `SFTP` and `SCP`. These are simple methods for transferring files between systems. `FTP` is an insecure protocol and not supported. `SFTP` is integrated into many graphical tools or can be done directly via the command line
 
 ### Secure File Transfer Protocol (SFTP)
 
@@ -370,49 +370,21 @@ Connection Details:
 
 ```
     Host:               pipeline.openbridge.io
-    Port:               2222
+    Port:               2222 or 443
     Protocol:           SFTP
     User:               Provided separately
     Password:           Provided separately
 ```
 
-### FTP Explicit Mode (TLS)/(SSL)
-
-Openbridge supports FTP explicit mode (also known as `FTPES`). Your `FTPES` client must be configured to "explicitly request" SS/TLS security.
-
-The system includes support for most TLS and SSL cryptographic protocols. The system uses OpenSSL cryptographic "engine", a module within the OpenSSL library. OpenSSL will find from the supported engines the first one usable for the connection. If no usable engines are found, OpenSSL will default to its normal software implementation.
-
-SSL/TLS protocol versions used when establishing SSL/TLS sessions is **TLSv1, TLSv1.1 and TLSv1.2**. Please note SSLv3 and SSv2 are not permitted due to security gaps. You can read more about this [here][1] and [here][2]
-
-If your client connects to the FTPS server with an unknown security mechanism, the server will respond to the AUTH command with error code 504 (not supported).
-
-Connection Details:
-
-```
-    Host:             pipeline.openbridge.io
-    Port:             21
-    Protocol:         FTPES
-    User:             Provided separately
-    Password:         Provided separately
-```
 
 ### File Transfer Protocol (FTP)
 
-Openbridge does support the use of `FTP`. We recognize that there are some systems that can only deliver data via `FTP`. For example, many of the Adobe export processes typically occur via `FTP`. However, it should be noted that the use of `FTP` offers **no encryption** for connection and data transport. Using the `FTP` protocol is regarded to be unsafe. It is therefore advisable to use `SFTP` or `FTPES` connections to ensure that data is securely transferred.
+Openbridge **no longer** supports the use of `FTP`. We recognize that there are some systems that can only deliver data via `FTP`. For example, many of the Adobe export processes typically occur via `FTP`. However, it should be noted that the use of `FTP` offers **no encryption** for connection and data transport. Using the `FTP` protocol is regarded to be unsafe. We therefore require the use of `SFTP` or `SCP` connections to ensure that data is securely transferred.
 
-Connection Details:
-
-```
-    Host:             pipeline.openbridge.io
-    Port:             21
-    Protocol:         Plain FTP
-    User:             Provided separately
-    Password:         Provided separately
-```
 
 ## Check Your Firewall
 
-If you are having connection difficulties, please make sure you can make outbound network connections for `FTPES` and `FTP` via `port:21`. For those using `SFTP` make sure outbound `port:2222` is open.
+If you are having connection difficulties, please make sure you can make outbound network connections. For those using `SFTP` make sure outbound `port:2222` or `port:443` is open.
 
 ## Blocked Files
 
@@ -630,7 +602,7 @@ However, let's say that your data changes slight over time or reflects lifetime 
 ```
 In this case, the value in the `impressions` field for `ADID` on 12/10/15 changed from 120 to 121.  As a result, the row of data will no longer have the same hash value as the row from the previous file and it will be loaded to the ad_performance table which will now look like this...
 
-|**adid**|**date**|**clicks**|**impressions**|**campaignid**|**ob_transaction_id**|**ob_modified_date**|
+|adid|date|clicks|impressions|campaignid|ob_transaction_id|ob_modified_date|
 |---|---|---|---|---|---|---|
 |0123|December 10, 2015|12|120|A102B|abcd1234|12/11/15 8:45:20|
 |0123|December 10, 2015|12|121|A102B|pqrs7890|12/12/15 10:05:10|
